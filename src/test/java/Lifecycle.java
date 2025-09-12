@@ -4,29 +4,29 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 
-@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-public class lifecycle {
+
+public class Lifecycle {
 
 
     @BeforeAll
     static void beforeAll() {
-        System.out.println("Start");
+        System.out.println("Start all tests");
     }
 
 
-    @Test
+
     @BeforeEach
     void beforeEach() {
-        assertEquals(4,4);
+        System.out.println("Start this test");
     }
-    @Test
+
     @AfterEach
     void afterEach() {
-        assertNotNull(BeforeAll.class, "start");
+        System.out.println("End this test");
     }
 
     @AfterAll
     static void afterAll() {
-        System.out.println("End");
+        System.out.println("End all tests");
     }
 }
